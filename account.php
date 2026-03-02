@@ -10,17 +10,133 @@ if (!isset($_SESSION['user']))
     header('Location: index.php');
 }
 
+class Product
+{
+    protected $name;
+    protected $price;
+    protected $description;
+    protected $smile;
+    protected $quant;
+    protected $quant_value;
+
+    public function __construct($name, $price, $description, $smile, $quant, $quant_value)
+    {
+        $this->name = $name;
+        $this->price = $price;
+        $this->description = $description;
+        $this->smile = $smile;
+        $this->quant = $quant;
+        $this->quant_value = $quant_value;
+    }
+
+    public function getQuant()
+    {
+        return 'Количество:' . $this->quant . ' ' . $this->quant_value;
+    }
+
+    public function getName()
+    {
+        return  $this->name;
+    }
+
+    public function getPrice()
+    {
+        // return 'Цена:' . $this->price . '₽';-- мненяю из-за того что выходит ошибка
+        return $this->price;
+    }
+
+    public function getDescription()
+    {
+        return $this->description;
+    }
+
+    public function getSmile()
+    {
+        return $this->smile;
+    }
+}
+
 $products = [
-    1 => ['name' => 'Яблоко', 'price' => 100, 'description' => 'Красное и сочное', 'smile' => '🍎'],
-    2 => ['name' => 'Банан', 'price' => 150, 'description' => 'Сладкий и спелый', 'smile' => '🍌'],
-    3 => ['name' => 'Апельсин', 'price' => 120, 'description' => 'Богат витамином C', 'smile' => '🍊'],
-    4 => ['name' => 'Груша', 'price' => 130, 'description' => 'Сочная и сладкая', 'smile' => '🍐'],
-    5 => ['name' => 'Киви', 'price' => 180, 'description' => 'Зеленый и кисловатый', 'smile' => '🥝'],
-    6 => ['name' => 'Манго', 'price' => 250, 'description' => 'Тропический фрукт', 'smile' => '🥭'],
-    7 => ['name' => 'Ананас', 'price' => 300, 'description' => 'Король тропиков', 'smile' => '🍍'],
-    8 => ['name' => 'Персик', 'price' => 140, 'description' => 'Бархатистый и сладкий', 'smile' => '🍑'],
-    9 => ['name' => 'Виноград', 'price' => 200, 'description' => 'Кишмиш без косточек', 'smile' => '🍇'],
-    10 => ['name' => 'Лимон', 'price' => 90, 'description' => 'Кислый, но полезный', 'smile' => '🍋'],
+    1 => [
+            'name' => 'Яблоко',
+            'price' => 100,
+            'description' => 'Красное и сочное',
+            'smile' => '🍎',
+            'quant' => 1,
+            'quant_value' => 'кг'
+        ],
+    2 => [
+            'name' => 'Банан',
+            'price' => 150,
+            'description' => 'Сладкий и спелый',
+            'smile' => '🍌',
+            'quant' => 1,
+            'quant_value' => 'кг'
+        ],
+    3 => [
+            'name' => 'Апельсин',
+            'price' => 120,
+            'description' => 'Богат витамином C',
+            'smile' => '🍊',
+            'quant' => 1,
+            'quant_value' => 'кг'
+        ],
+    4 => [
+            'name' => 'Вода Тбау',
+            'price' => 30,
+            'description' => 'Сочная и сладкая',
+            'smile' => '💧',
+            'quant' => 0.5,
+            'quant_value' => 'мл'
+        ],
+    5 => [
+            'name' => 'Киви',
+            'price' => 180,
+            'description' => 'Зеленый и кисловатый',
+            'smile' => '🥝',
+            'quant' => 1,
+            'quant_value' => 'кг'
+        ],
+    6 => [
+            'name' => 'Манго',
+            'price' => 250,
+            'description' => 'Тропический фрукт',
+            'smile' => '🥭',
+            'quant' => 1,
+            'quant_value' => 'кг'
+        ],
+    7 => [
+            'name' => 'Ананас',
+            'price' => 300,
+            'description' => 'Король тропиков',
+            'smile' => '🍍',
+            'quant' => 1,
+            'quant_value' => 'кг'
+        ],
+    8 => [
+            'name' => 'Персик',
+            'price' => 140,
+            'description' => 'Бархатистый и сладкий',
+            'smile' => '🍑',
+            'quant' => 1,
+            'quant_value' => 'кг'
+        ],
+    9 => [
+            'name' => 'Виноград',
+            'price' => 200,
+            'description' => 'Кишмиш без косточек',
+            'smile' => '🍇',
+            'quant' => 1,
+            'quant_value' => 'кг'
+        ],
+    10 => [
+            'name' => 'Лимон',
+            'price' => 90,
+            'description' => 'Кислый, но полезный',
+            'smile' => '🍋',
+            'quant' => 1,
+            'quant_value' => 'кг'
+        ],
 ];
 
 // $cartCount = array_sum($products);
@@ -29,6 +145,23 @@ $cartCount = 0;
 foreach ($_SESSION['cart'] as $item) {
     $cartCount += $item['quantity'];
 }
+
+$productsObjects = [];
+
+foreach($products as $product)
+{
+  $productsObjects[] = new Product(
+    $product['name'],
+    $product['price'],
+    $product['description'],
+    $product['smile'],
+    $product['quant'],
+    $product['quant_value'],
+  );
+}
+
+
+// print_r($productsObjects)
 ?>
 <!-- <div>
 
@@ -150,22 +283,26 @@ foreach ($_SESSION['cart'] as $item) {
     </div>
 
     <div class="products-container">
-        <?php foreach ($products as $id => $product){ ?>
-           <div class="product-card">
-                <div class="product-sm"><?= $product['smile'] ?></div>
-                <div class="product-name"><?= $product['name'] ?></div>
-                <div class="product-price"><?= $product['price'] ?>₽</div>
-                <div class="product-description"><?= $product['description'] ?></div>
+        <?php foreach ($productsObjects as $id => $product)
+            {   ?>
+                    <div class="product-card">
+                        <div class="product-sm"><?= $product->getSmile() ?></div>
+                        <div class="product-name"><?= $product->getName() ?></div>
+                        <div class="product-price">Цена: <?= $product->getPrice() ?>₽</div>
+                        <p> <?= $product->getQuant() ?></p>
+                        <div class="product-description"><?= $product->getDescription() ?></div>
 
-                <form action="add-to-cart.php" method="POST">
-                    <input type="hidden" name="product_id" value="<?= $id ?>">
-                    <input type="hidden" name="product_name" value="<?= $product['name'] ?>">
-                    <input type="hidden" name="product_price" value="<?= $product['price'] ?>">
-                    <button type="submit" class="add-to-cart">Добавить в корзину</button>
-                </form>
-           </div>
+                        <form action="add-to-cart.php" method="POST">
+                            <input type="hidden" name="product_id" value="<?= $id ?>">
+                            <input type="hidden" name="product_name" value="<?= $product->getName() ?>">
+                            <input type="hidden" name="product_price" value="<?= $product->getPrice() ?>">
+                            <button type="submit" class="add-to-cart">Добавить в корзину</button>
+                        </form>
+                    </div>
 
-        <?php } ?>
+                <?php
+            }
+            ?>
     </div>
 
 
